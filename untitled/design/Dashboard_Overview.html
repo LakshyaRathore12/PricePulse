@@ -1,0 +1,586 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Overview — PricePulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b0f9435639c043b5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#312E81',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBEAFE',
+        'on-secondary-container': '#1E3A8A',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'inverse-surface': '#0F172A',
+        'inverse-on-surface': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex bg-background">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-inverse-surface/40 z-30 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+    <!-- Persistent Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 min-h-screen bg-surface border-r border-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Brand Mark -->
+        <a href="../dashboard-overview/DashboardOverview.html" class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-none">PricePulse</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Smart Price Tracker</span>
+          </div>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-1">
+          <a href="../dashboard-overview/DashboardOverview.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="../product-tracking/ProductTracking.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_link</span>
+            <span>Product Tracking</span>
+          </a>
+          <a href="../my-products/MyProducts.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+            <span>My Tracked Products</span>
+          </a>
+          <a href="../price-comparison/PriceComparison.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">compare_arrows</span>
+            <span>Price Comparison</span>
+          </a>
+          <a href="../price-history/PriceHistory.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">show_chart</span>
+            <span>Price History</span>
+          </a>
+          <button type="button" onclick="showToast(&#39;8 active price alerts are monitoring your targets&#39;)" class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change text-left">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications_active</span>
+              <span>Price Alerts</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">8</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-1">
+        <button type="button" onclick="showToast(&#39;Account &amp; scraper settings are up to date&#39;)" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change text-left">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </button>
+        <button type="button" onclick="showToast(&#39;Signed out of PricePulse session&#39;)" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-error-container hover:text-on-error-container font-label text-label-lg transition-colors duration-state-change text-left">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-20 h-16 bg-surface border-b border-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="toggleSidebar()" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-md text-on-surface">Overview</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden sm:flex items-center relative w-64">
+            <span class="material-symbols-outlined text-outline text-[18px] absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search tracked products..." class="w-full rounded border border-outline-variant bg-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+          <button type="button" onclick="showToast(&#39;3 new price drops detected in the last 2 hours&#39;)" aria-label="Notifications" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+          <div class="flex items-center gap-2.5 pl-2 border-l border-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmg4ItCdX94iZrMVuPiLM0v7-k_l506eK169Zad6gHs6F5GpTsynBgeDcGg9bn4NlBI_Yn5q-IcFE8bK7_DBPHMaLyQzeWNrMpyvUfTxXyiobTBminN-8wjSlEc1m8yjqIPkT1k1WHwV4_EC1-58MUdylz1nVlw11xKrt-E8AdZLumtSwEqurDLN-bduDLFNrPdUX74H7E2lR4YrJIIPEJXI8yZJNCT6YIcVRe__V-r7LXTes" alt="Arjun Mehta" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-stitch-original-src="01e77ca76d9fd871===../../images/avatar_user.jpg">
+            <div class="hidden md:flex flex-col">
+              <span class="font-label text-label-md text-on-surface leading-tight">Arjun Mehta</span>
+              <span class="font-body text-body-sm text-on-surface-variant leading-tight">Pro Plan</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Welcome & Quick Action Banner -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-headline text-headline-lg text-on-surface">Welcome back, Arjun!</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Real-time scraper synced 4 minutes ago across Amazon, Flipkart, Myntra, and Croma.</p>
+          </div>
+          <a href="../product-tracking/ProductTracking.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-secondary transition-colors duration-state-change self-start sm:self-auto">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_link</span>
+            <span data-design-text-token="label-lg">Track New Product</span>
+          </a>
+        </section>
+
+        <!-- 4 KPI Summary Cards -->
+        <section aria-label="Key metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Total Tracked Products</h3>
+              <span class="w-9 h-9 rounded bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">24</p>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+4 this week</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Price Drops Detected</h3>
+              <span class="w-9 h-9 rounded bg-success-container text-on-success-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">trending_down</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">12</p>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3 today</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Active Alerts</h3>
+              <span class="w-9 h-9 rounded bg-warning-container text-on-warning-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">notifications_active</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">8</p>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2 near target</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Potential Savings</h3>
+              <span class="w-9 h-9 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">savings</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">₹8,450</p>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">11.4% avg</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Analytics Row: Interactive Price History Chart + Platform Comparison Chart -->
+        <section class="grid grid-cols-1 xl:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Interactive Price Trend Chart (2 cols) -->
+          <div class="xl:col-span-2 bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface">Portfolio Price Index</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Tracked basket movement for Apple iPhone 16 &amp; Sony WH-1000XM5</p>
+              </div>
+              <div class="inline-flex items-center bg-surface-container rounded p-1 self-start sm:self-auto" role="group" aria-label="Time range">
+                <button type="button" onclick="setOverviewRange(&#39;7d&#39;, this)" class="range-btn px-3 py-1 rounded bg-surface text-on-surface shadow-sm font-label text-label-sm transition-colors duration-state-change">7 Days</button>
+                <button type="button" onclick="setOverviewRange(&#39;30d&#39;, this)" class="range-btn px-3 py-1 rounded text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">30 Days</button>
+                <button type="button" onclick="setOverviewRange(&#39;90d&#39;, this)" class="range-btn px-3 py-1 rounded text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">90 Days</button>
+              </div>
+            </div>
+
+            <div class="relative w-full h-64">
+              <svg id="overview-chart" viewBox="0 0 700 230" class="w-full h-full overflow-visible" aria-label="Price trend line chart"></svg>
+              <div id="overview-tooltip" class="hidden absolute pointer-events-none bg-inverse-surface text-inverse-on-surface px-2.5 py-1.5 rounded text-body-sm shadow-md tabular-nums"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-lg pt-2 border-t border-outline-variant">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-primary"></span>
+                <span class="font-body text-body-sm text-on-surface-variant">Apple iPhone 16 (₹69,999)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-secondary"></span>
+                <span class="font-body text-body-sm text-on-surface-variant">Sony WH-1000XM5 (₹24,990)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Platform-wise Price Comparison Bar Card -->
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div>
+              <h3 class="font-headline text-headline-md text-on-surface">Platform-wise Deals</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Average discount across monitored stores</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md my-auto">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="font-label text-label-md text-on-surface">Flipkart</span>
+                  <span class="font-label text-label-md text-primary tabular-nums">-14.2% avg</span>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 86%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="font-label text-label-md text-on-surface">Amazon</span>
+                  <span class="font-label text-label-md text-secondary tabular-nums">-11.8% avg</span>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+                  <div class="h-full bg-secondary rounded-full" style="width: 74%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="font-label text-label-md text-on-surface">Croma</span>
+                  <span class="font-label text-label-md text-on-surface-variant tabular-nums">-8.5% avg</span>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+                  <div class="h-full bg-primary/60 rounded-full" style="width: 58%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="font-label text-label-md text-on-surface">Myntra</span>
+                  <span class="font-label text-label-md text-on-surface-variant tabular-nums">-6.2% avg</span>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+                  <div class="h-full bg-secondary/50 rounded-full" style="width: 44%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <a href="../price-comparison/PriceComparison.html" class="inline-flex items-center justify-between px-3 py-2 rounded bg-surface-container-low hover:bg-surface-container text-primary font-label text-label-md transition-colors duration-state-change">
+              <span>Compare All Platforms</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Bottom Row: Recent Price Drop Activity + Recently Tracked Products -->
+        <section class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Recent Price Drop Activity -->
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-headline-md text-on-surface">Recent Price Drop Activity</h3>
+              <a href="../price-history/PriceHistory.html" class="font-label text-label-md text-primary hover:underline">View History</a>
+            </div>
+            <div class="divide-y divide-outline-variant">
+              <div class="py-3 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6Ff5pCelVTxzP7pBAgtEymNcTxcRVEQamy3fWLl3yA26V3hu0Up0TPB5nFf2q-JsZU0Rkkr3zJXXIA3TF4KKOSLUrFZaHYlT8lnMHm0sJfbxghCW5Ox2wfpkaL1T8iK3Yb0G2oeP7fWPC9gFY2P0tQBPlfUxRMOZnnpzHGSG1INZhd4AxqPM_C5anFbnznEHUjxLLxWjIqJSAx6leYrMfF1f9nxDf48SKUkDwAVpHXFAmBBGMibZP-j8" alt="Apple iPhone 16" class="w-11 h-11 rounded object-cover border border-outline-variant shrink-0" data-stitch-original-src="1e08601ce1b787ab===../../images/product_iphone16.jpg">
+                  <div class="min-w-0">
+                    <p class="font-title text-title-md text-on-surface">Apple iPhone 16 (128GB)</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Amazon • Dropped 18 mins ago</p>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-headline text-title-md text-on-surface tabular-nums">₹69,999</p>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">-₹4,901 (-6.5%)</span>
+                </div>
+              </div>
+
+              <div class="py-3 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXv9nPsDhPV69OYDat-9NjXIJsKicETHOtCDxfaWQ82Lw_6wKQCQFBCTLPvMvsF90b2MjXFfapygM00v3udgdoEeTjeY-QjTYwoF7YZugQVrDMJFowEG3sYTUi3ThnsHWNCB9linB6-Tm6egsKeJIK5VPQKMWXHluHQERT77O-4Gs_SMUaUef9_lW_WAkiMeL1ZzWI2_7ds1gvTEr-EXJWDyBMW3gmYZ2Hcvx2jbXYp-BdIq1sfuakoeFV" alt="Sony WH-1000XM5" class="w-11 h-11 rounded object-cover border border-outline-variant shrink-0" data-stitch-original-src="ac26d9545b6f433d===../../images/product_sony_xm5.jpg">
+                  <div class="min-w-0">
+                    <p class="font-title text-title-md text-on-surface">Sony WH-1000XM5 Wireless</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Flipkart • Dropped 1 hr ago</p>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-headline text-title-md text-on-surface tabular-nums">₹24,990</p>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">-₹5,000 (-16.7%)</span>
+                </div>
+              </div>
+
+              <div class="py-3 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBv_7c_YGvTf64-Zp5Jk8gwwCPoJVIOezW6AYNoDNPXIbDtTqP92oyUp_uPQ40TJo7LPwbqW5517hiVK8i7Bca4EibYOMjdlDY7dIEC0LF53kRVW42X8HyyxN1KXkbkw_R4NOXnTwBa-ZJdgDqIKBhyJ6o9aKxw7LqyaqNzVvJgUxCByhWHKEgeG_xPKSltpm3SEA2byvGhrQddNnHyY-frBSD4_SP8tgicioOfnrfl5QBCV0K6zki01uYLveEF4W0" alt="boAt Airdopes 141" class="w-11 h-11 rounded object-cover border border-outline-variant shrink-0" data-stitch-original-src="9e1619c750edfc4e===../../images/product_boat_airdopes.jpg">
+                  <div class="min-w-0">
+                    <p class="font-title text-title-md text-on-surface">boAt Airdopes 141 ANC</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Myntra • Dropped 3 hrs ago</p>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-headline text-title-md text-on-surface tabular-nums">₹1,299</p>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">-₹300 (-18.8%)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recently Tracked Products -->
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-headline-md text-on-surface">Recently Tracked Products</h3>
+              <a href="../my-products/MyProducts.html" class="font-label text-label-md text-primary hover:underline">View All 24</a>
+            </div>
+            <div class="divide-y divide-outline-variant">
+              <div class="py-3 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJQwHXaG4zz54I7XQS10GAaikp7SfXGA4cjGf1CGcwMe9A10lQuxiHfA2u0oY1bSdgqHKalm0O0sl3qWh9IRYxrNFy-n5_ALcgSTG2zmViBsPoo5KhmrQzgja8OxOGKNYknDpn_tX2T_Xoyk_Mg373AG1a-q4oOxq5EGLPmQn1cYkFq2s7-kXGetV48exthRxG3qSGChyNYbhD9MYnoCtTGPfA9EDgsCKdDBxhBis_JO68OUP3PYCuSZdKY3Ur" alt="Apple MacBook Air M4" class="w-11 h-11 rounded object-cover border border-outline-variant shrink-0" data-stitch-original-src="43dddcf40848804d===../../images/product_macbook_air.jpg">
+                  <div class="min-w-0">
+                    <p class="font-title text-title-md text-on-surface">Apple MacBook Air M4 (16GB)</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Croma • Target: ₹94,990</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <p class="font-headline text-title-md text-on-surface tabular-nums">₹99,900</p>
+                  <a href="../price-comparison/PriceComparison.html" class="px-3 py-1.5 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">Compare</a>
+                </div>
+              </div>
+
+              <div class="py-3 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMBT-CmZdhvmAzVTmPWHX_DdOFQwkpUJAr870kqc3ITRq2xruisi7rAb3DXmiiyiX3-mPNnhuZ1LwzP56VLgAe6woFmxyrSXiX3ZltaM-pQ60zfzFMqSAX1yHPpk5YypoGqvihaN5Qq7_crEPf1xGgsc4qok4Ii0_0HzhPbr4yFHKeHRyKeMqIxj77qk2bv3YdtoiTQ4zX2ROhuzeStH0YYzcIBhzbu7kINubvKv8VML2YzuaIsCAblC6Yjg" alt="Samsung Galaxy S25" class="w-11 h-11 rounded object-cover border border-outline-variant shrink-0" data-stitch-original-src="cec9155206912839===../../images/product_galaxy_s25.jpg">
+                  <div class="min-w-0">
+                    <p class="font-title text-title-md text-on-surface">Samsung Galaxy S25 (256GB)</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Amazon • Target: ₹70,000</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <p class="font-headline text-title-md text-on-surface tabular-nums">₹74,999</p>
+                  <a href="../price-comparison/PriceComparison.html" class="px-3 py-1.5 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">Compare</a>
+                </div>
+              </div>
+
+              <div class="py-3 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6Ff5pCelVTxzP7pBAgtEymNcTxcRVEQamy3fWLl3yA26V3hu0Up0TPB5nFf2q-JsZU0Rkkr3zJXXIA3TF4KKOSLUrFZaHYlT8lnMHm0sJfbxghCW5Ox2wfpkaL1T8iK3Yb0G2oeP7fWPC9gFY2P0tQBPlfUxRMOZnnpzHGSG1INZhd4AxqPM_C5anFbnznEHUjxLLxWjIqJSAx6leYrMfF1f9nxDf48SKUkDwAVpHXFAmBBGMibZP-j8" alt="Apple iPhone 16" class="w-11 h-11 rounded object-cover border border-outline-variant shrink-0" data-stitch-original-src="1e08601ce1b787ab===../../images/product_iphone16.jpg">
+                  <div class="min-w-0">
+                    <p class="font-title text-title-md text-on-surface">Apple iPhone 16 (128GB)</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Flipkart • Target: ₹68,000</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <p class="font-headline text-title-md text-on-surface tabular-nums">₹69,999</p>
+                  <a href="../product-tracking/ProductTracking.html" class="px-3 py-1.5 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">Details</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-md shadow-lg flex items-center gap-2.5 font-body text-body-md">
+    <span class="material-symbols-outlined text-primary-container text-[20px]" aria-hidden="true">check_circle</span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      const sb = document.getElementById('app-sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      sb.classList.toggle('-translate-x-full');
+      bd.classList.toggle('hidden');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    const overviewDatasets = {
+      '7d': {
+        labels: ['Dec 5', 'Dec 6', 'Dec 7', 'Dec 8', 'Dec 9', 'Dec 10', 'Dec 11'],
+        iphone: [74900, 74900, 73499, 72999, 71500, 70499, 69999],
+        sony: [29990, 29490, 28990, 27990, 26990, 25490, 24990]
+      },
+      '30d': {
+        labels: ['Nov 12', 'Nov 17', 'Nov 22', 'Nov 27', 'Dec 2', 'Dec 7', 'Dec 11'],
+        iphone: [79900, 77900, 76499, 74900, 73999, 71999, 69999],
+        sony: [31990, 30990, 29990, 28490, 27990, 26490, 24990]
+      },
+      '90d': {
+        labels: ['Sep 15', 'Sep 30', 'Oct 15', 'Oct 30', 'Nov 15', 'Nov 30', 'Dec 11'],
+        iphone: [79900, 79900, 78900, 76900, 75499, 72999, 69999],
+        sony: [34990, 33990, 31990, 29990, 28990, 26990, 24990]
+      }
+    };
+
+    function renderOverviewChart(rangeKey) {
+      const svg = document.getElementById('overview-chart');
+      const d = overviewDatasets[rangeKey];
+      const W = 700, H = 230, padL = 54, padR = 20, padT = 16, padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const minV = 20000, maxV = 82000;
+
+      const xPos = (i) => padL + (i / (d.labels.length - 1)) * plotW;
+      const yPos = (v) => padT + ((maxV - v) / (maxV - minV)) * plotH;
+
+      let html = '';
+      // Grid lines
+      [20000, 40000, 60000, 80000].forEach(val => {
+        const y = yPos(val);
+        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="4 4" />`;
+        html += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#64748B" font-size="11" font-family="Inter, sans-serif">₹${(val / 1000)}k</text>`;
+      });
+
+      // X labels
+      d.labels.forEach((lbl, i) => {
+        html += `<text x="${xPos(i)}" y="${H - 6}" text-anchor="middle" fill="#64748B" font-size="11" font-family="Inter, sans-serif">${lbl}</text>`;
+      });
+
+      // Paths
+      const pathA = d.iphone.map((v, i) => `${i === 0 ? 'M' : 'L'} ${xPos(i)} ${yPos(v)}`).join(' ');
+      const areaA = `${pathA} L ${xPos(d.iphone.length - 1)} ${padT + plotH} L ${xPos(0)} ${padT + plotH} Z`;
+      const pathB = d.sony.map((v, i) => `${i === 0 ? 'M' : 'L'} ${xPos(i)} ${yPos(v)}`).join(' ');
+
+      html += `<defs><linearGradient id="gradIndigo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4F46E5" stop-opacity="0.18"/><stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/></linearGradient></defs>`;
+      html += `<path d="${areaA}" fill="url(#gradIndigo)" />`;
+      html += `<path d="${pathA}" fill="none" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`;
+      html += `<path d="${pathB}" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`;
+
+      // Interactive points
+      d.iphone.forEach((v, i) => {
+        html += `<circle cx="${xPos(i)}" cy="${yPos(v)}" r="4.5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5" class="cursor-pointer" onmouseenter="showChartTip(event, '${d.labels[i]}', 'iPhone 16: ₹${v.toLocaleString('en-IN')}')" onmouseleave="hideChartTip()" />`;
+      });
+      d.sony.forEach((v, i) => {
+        html += `<circle cx="${xPos(i)}" cy="${yPos(v)}" r="4.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5" class="cursor-pointer" onmouseenter="showChartTip(event, '${d.labels[i]}', 'Sony XM5: ₹${v.toLocaleString('en-IN')}')" onmouseleave="hideChartTip()" />`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function showChartTip(e, date, text) {
+      const tip = document.getElementById('overview-tooltip');
+      const rect = e.target.closest('div').getBoundingClientRect();
+      tip.innerHTML = `<strong>${date}</strong> • ${text}`;
+      tip.style.left = Math.min(rect.width - 170, Math.max(8, e.clientX - rect.left - 60)) + 'px';
+      tip.style.top = Math.max(0, e.clientY - rect.top - 42) + 'px';
+      tip.classList.remove('hidden');
+    }
+
+    function hideChartTip() {
+      document.getElementById('overview-tooltip').classList.add('hidden');
+    }
+
+    function setOverviewRange(key, btn) {
+      document.querySelectorAll('.range-btn').forEach(b => {
+        b.classList.remove('bg-surface', 'text-on-surface', 'shadow-sm');
+        b.classList.add('text-on-surface-variant');
+      });
+      btn.classList.add('bg-surface', 'text-on-surface', 'shadow-sm');
+      btn.classList.remove('text-on-surface-variant');
+      renderOverviewChart(key);
+    }
+
+    renderOverviewChart('7d');
+  </script>
+
+
+</body></html>

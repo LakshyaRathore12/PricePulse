@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Tracking — PricePulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b0f9435639c043b5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#312E81',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBEAFE',
+        'on-secondary-container': '#1E3A8A',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'inverse-surface': '#0F172A',
+        'inverse-on-surface': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex bg-background">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-inverse-surface/40 z-30 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+    <!-- Persistent Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 min-h-screen bg-surface border-r border-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <a href="../dashboard-overview/DashboardOverview.html" class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-none">PricePulse</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Smart Price Tracker</span>
+          </div>
+        </a>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-1">
+          <a href="../dashboard-overview/DashboardOverview.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="../product-tracking/ProductTracking.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">add_link</span>
+            <span>Product Tracking</span>
+          </a>
+          <a href="../my-products/MyProducts.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+            <span>My Tracked Products</span>
+          </a>
+          <a href="../price-comparison/PriceComparison.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">compare_arrows</span>
+            <span>Price Comparison</span>
+          </a>
+          <a href="../price-history/PriceHistory.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">show_chart</span>
+            <span>Price History</span>
+          </a>
+          <button type="button" onclick="showToast(&#39;8 active price alerts are monitoring your targets&#39;)" class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change text-left">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications_active</span>
+              <span>Price Alerts</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">8</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-1">
+        <button type="button" onclick="showToast(&#39;Account &amp; scraper settings are up to date&#39;)" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change text-left">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </button>
+        <button type="button" onclick="showToast(&#39;Signed out of PricePulse session&#39;)" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-error-container hover:text-on-error-container font-label text-label-lg transition-colors duration-state-change text-left">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 h-16 bg-surface border-b border-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="toggleSidebar()" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-md text-on-surface">Product Tracking</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden sm:flex items-center relative w-64">
+            <span class="material-symbols-outlined text-outline text-[18px] absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search tracked products..." class="w-full rounded border border-outline-variant bg-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+          <button type="button" onclick="showToast(&#39;3 new price drops detected in the last 2 hours&#39;)" aria-label="Notifications" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+          <div class="flex items-center gap-2.5 pl-2 border-l border-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmg4ItCdX94iZrMVuPiLM0v7-k_l506eK169Zad6gHs6F5GpTsynBgeDcGg9bn4NlBI_Yn5q-IcFE8bK7_DBPHMaLyQzeWNrMpyvUfTxXyiobTBminN-8wjSlEc1m8yjqIPkT1k1WHwV4_EC1-58MUdylz1nVlw11xKrt-E8AdZLumtSwEqurDLN-bduDLFNrPdUX74H7E2lR4YrJIIPEJXI8yZJNCT6YIcVRe__V-r7LXTes" alt="Arjun Mehta" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-stitch-original-src="01e77ca76d9fd871===../../images/avatar_user.jpg">
+            <div class="hidden md:flex flex-col">
+              <span class="font-label text-label-md text-on-surface leading-tight">Arjun Mehta</span>
+              <span class="font-body text-body-sm text-on-surface-variant leading-tight">Pro Plan</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Large URL Paste & Track Bar -->
+        <section class="bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-headline text-headline-lg text-on-surface">Track Any Product URL</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Paste a product link from Amazon, Flipkart, Myntra, or Croma to fetch live pricing, historical lows, and set a target alert.</p>
+          </div>
+          <form onsubmit="handleTrackSubmit(event)" class="flex flex-col sm:flex-row gap-gutter-sm">
+            <div class="relative flex-1 flex items-center">
+              <span class="material-symbols-outlined text-outline text-[20px] absolute left-3.5 pointer-events-none" aria-hidden="true">link</span>
+              <input id="track-url-input" type="url" value="https://www.amazon.in/dp/B0DGJ7H3K9/apple-iphone-16-128gb" placeholder="Paste Amazon, Flipkart, Myntra, or Croma product URL..." required class="w-full rounded border border-outline-variant bg-surface pl-11 pr-4 py-3 font-mono text-mono-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </div>
+            <button id="track-submit-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-secondary transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">radar</span>
+              <span data-design-text-token="label-lg">Track Product</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Product Information Card + Target Price Alert Card -->
+        <section id="tracked-result" class="grid grid-cols-1 xl:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Product Info Card (2 cols) -->
+          <article class="xl:col-span-2 bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col md:flex-row gap-gutter-lg">
+            <div class="w-full md:w-56 h-56 rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-center p-4 shrink-0">
+              <img id="prod-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB6Ff5pCelVTxzP7pBAgtEymNcTxcRVEQamy3fWLl3yA26V3hu0Up0TPB5nFf2q-JsZU0Rkkr3zJXXIA3TF4KKOSLUrFZaHYlT8lnMHm0sJfbxghCW5Ox2wfpkaL1T8iK3Yb0G2oeP7fWPC9gFY2P0tQBPlfUxRMOZnnpzHGSG1INZhd4AxqPM_C5anFbnznEHUjxLLxWjIqJSAx6leYrMfF1f9nxDf48SKUkDwAVpHXFAmBBGMibZP-j8" alt="Apple iPhone 16" class="w-full h-full object-contain rounded" data-stitch-original-src="1e08601ce1b787ab===../../images/product_iphone16.jpg">
+            </div>
+
+            <div class="flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">storefront</span>
+                    <span id="prod-platform">Amazon India</span>
+                  </span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Last updated: 4 mins ago</span>
+                </div>
+                <h3 id="prod-name" class="font-headline text-headline-lg text-on-surface">Apple iPhone 16 (128 GB) — Ultramarine</h3>
+              </div>
+
+              <div class="flex flex-wrap items-baseline gap-gutter-md">
+                <span id="prod-price" class="font-headline text-display-lg text-on-surface tabular-nums">₹69,999</span>
+                <span id="prod-orig" class="font-body text-body-lg text-on-surface-variant line-through tabular-nums">₹79,900</span>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_down</span>
+                  <span id="prod-discount" data-design-text-token="label-sm">12.4% OFF</span>
+                </span>
+              </div>
+
+              <!-- Min / Max Recorded Price Strip -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-md pt-gutter-md border-t border-outline-variant">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-sm text-on-surface-variant">Minimum Recorded</span>
+                  <span class="font-headline text-headline-md text-on-surface tabular-nums">₹68,499</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-body text-body-sm text-on-surface-variant">Maximum Recorded</span>
+                  <span class="font-headline text-headline-md text-on-surface tabular-nums">₹79,900</span>
+                </div>
+                <div class="flex flex-col col-span-2 sm:col-span-1">
+                  <span class="font-body text-body-sm text-on-surface-variant">30-Day Average</span>
+                  <span class="font-headline text-headline-md text-on-surface tabular-nums">₹73,450</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Set Price Alert Card -->
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications_active</span>
+                </span>
+                <h3 class="font-headline text-headline-md text-on-surface">Set Price Alert</h3>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Receive an instant email &amp; push alert when this product drops to or below your target.</p>
+            </div>
+
+            <form onsubmit="handleSetAlert(event)" class="flex flex-col gap-gutter-md">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Target Price (₹)</span>
+                <input id="target-price-input" type="number" value="67999" min="100" required class="w-full rounded border border-outline-variant bg-surface px-3 py-2.5 font-headline text-title-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Suggested: ₹68,499 (all-time low)</span>
+              </label>
+
+              <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-secondary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications_active</span>
+                <span data-design-text-token="label-lg">Set Price Alert</span>
+              </button>
+            </form>
+
+            <div id="active-alert-pill" class="px-3 py-2 rounded bg-success-container text-on-success-container font-body text-body-sm flex items-center gap-2">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+              <span id="active-alert-text">Monitoring for ≤ ₹67,999</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Product Price History Graph -->
+        <section class="bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-headline text-headline-md text-on-surface">30-Day Price History Graph</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Daily scraped price points on Amazon India with target threshold line</p>
+            </div>
+            <a href="../price-comparison/PriceComparison.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-surface text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change self-start sm:self-auto">
+              <span data-design-text-token="label-md">Compare Across Stores</span>
+            </a>
+          </div>
+
+          <div class="relative w-full h-64">
+            <svg id="tracking-chart" viewBox="0 0 900 230" class="w-full h-full overflow-visible" aria-label="Product price history chart"></svg>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-md shadow-lg flex items-center gap-2.5 font-body text-body-md">
+    <span class="material-symbols-outlined text-primary-container text-[20px]" aria-hidden="true">check_circle</span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script data-stitch-original-script="ac26d9545b6f433d===../../images/product_sony_xm5.jpg">
+    function toggleSidebar() {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function handleTrackSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('track-submit-btn');
+      const urlVal = document.getElementById('track-url-input').value.toLowerCase();
+      btn.disabled = true;
+      btn.querySelector('span[data-design-text-token]').textContent = 'Scraping...';
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.querySelector('span[data-design-text-token]').textContent = 'Track Product';
+        if (urlVal.includes('sony')) {
+          document.getElementById('prod-img').src = 'https://lh3.googleusercontent.com/aida/ALJJyrBXv9nPsDhPV69OYDat-9NjXIJsKicETHOtCDxfaWQ82Lw_6wKQCQFBCTLPvMvsF90b2MjXFfapygM00v3udgdoEeTjeY-QjTYwoF7YZugQVrDMJFowEG3sYTUi3ThnsHWNCB9linB6-Tm6egsKeJIK5VPQKMWXHluHQERT77O-4Gs_SMUaUef9_lW_WAkiMeL1ZzWI2_7ds1gvTEr-EXJWDyBMW3gmYZ2Hcvx2jbXYp-BdIq1sfuakoeFV';
+          document.getElementById('prod-name').textContent = 'Sony WH-1000XM5 Wireless Headphones';
+          document.getElementById('prod-platform').textContent = 'Flipkart';
+          document.getElementById('prod-price').textContent = '₹24,990';
+          document.getElementById('prod-orig').textContent = '₹34,990';
+          document.getElementById('prod-discount').textContent = '28.6% OFF';
+          document.getElementById('target-price-input').value = '22990';
+        }
+        showToast('Live price fetched and added to your tracked products');
+      }, 650);
+    }
+
+    function handleSetAlert(e) {
+      e.preventDefault();
+      const val = Number(document.getElementById('target-price-input').value).toLocaleString('en-IN');
+      document.getElementById('active-alert-text').textContent = `Monitoring for ≤ ₹${val}`;
+      showToast(`Price alert set for ₹${val}`);
+    }
+
+    function renderTrackingChart() {
+      const svg = document.getElementById('tracking-chart');
+      const pts = [79900, 79900, 77900, 77900, 75999, 74900, 74900, 73499, 72999, 71500, 70499, 69999];
+      const labels = ['Nov 12', 'Nov 15', 'Nov 18', 'Nov 21', 'Nov 24', 'Nov 27', 'Nov 30', 'Dec 2', 'Dec 5', 'Dec 7', 'Dec 9', 'Dec 11'];
+      const W = 900, H = 230, padL = 60, padR = 20, padT = 16, padB = 30;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const minV = 66000, maxV = 81000;
+      const x = i => padL + (i / (pts.length - 1)) * plotW;
+      const y = v => padT + ((maxV - v) / (maxV - minV)) * plotH;
+
+      let html = '';
+      [68000, 72000, 76000, 80000].forEach(v => {
+        html += `<line x1="${padL}" y1="${y(v)}" x2="${W - padR}" y2="${y(v)}" stroke="#E2E8F0" stroke-dasharray="4 4" />`;
+        html += `<text x="${padL - 8}" y="${y(v) + 4}" text-anchor="end" fill="#64748B" font-size="11" font-family="Inter, sans-serif">₹${(v / 1000)}k</text>`;
+      });
+      // Target threshold line
+      const ty = y(67999);
+      html += `<line x1="${padL}" y1="${ty}" x2="${W - padR}" y2="${ty}" stroke="#16A34A" stroke-width="1.5" stroke-dasharray="6 4" />`;
+      html += `<text x="${W - padR}" y="${ty - 6}" text-anchor="end" fill="#14532D" font-size="11" font-weight="600" font-family="Inter, sans-serif">Target: ₹67,999</text>`;
+
+      labels.forEach((lbl, i) => {
+        if (i % 2 === 0 || i === labels.length - 1) {
+          html += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" fill="#64748B" font-size="11" font-family="Inter, sans-serif">${lbl}</text>`;
+        }
+      });
+
+      const d = pts.map((v, i) => `${i === 0 ? 'M' : 'L'} ${x(i)} ${y(v)}`).join(' ');
+      const area = `${d} L ${x(pts.length - 1)} ${padT + plotH} L ${x(0)} ${padT + plotH} Z`;
+      html += `<defs><linearGradient id="trackGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4F46E5" stop-opacity="0.16"/><stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/></linearGradient></defs>`;
+      html += `<path d="${area}" fill="url(#trackGrad)" />`;
+      html += `<path d="${d}" fill="none" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`;
+      pts.forEach((v, i) => {
+        html += `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5" />`;
+      });
+      svg.innerHTML = html;
+    }
+
+    renderTrackingChart();
+  </script>
+
+
+</body></html>
